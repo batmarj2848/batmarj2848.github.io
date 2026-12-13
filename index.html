@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sylfaen Welsh 4-Week Study Plan</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --primary: #1b5e3a;
+      --primary-light: #e7f2ec;
+      --accent: #c8102e;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --shadow: 0 4px 12px rgba(16, 42, 67, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #13442a 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 650px;
+      opacity: 0.92;
+      font-size: 1.05rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .progress-bar-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e4e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cheat-sheet {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .cheat-sheet h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .cheat-item {
+      background: #ffffff;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #cde3d6;
+      font-size: 0.93rem;
+    }
+
+    .cheat-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .week-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .week-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .week-header h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 1.25rem 0 0.65rem;
+      color: #102a43;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fcfdfd;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .task-item input[type="checkbox"] {
+      width: 1.2rem;
+      height: 1.2rem;
+      margin-top: 0.2rem;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-item label {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .task-item.completed {
+      background: #f1f5f3;
+      opacity: 0.78;
+    }
+
+    .task-item.completed label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-right: 0.35rem;
+    }
+
+    .tag-verbs { background: #e3f2fd; color: #0d47a1; }
+    .tag-prep { background: #fff3e0; color: #e65100; }
+    .tag-mut { background: #fce4ec; color: #880e4f; }
+
+    .activities {
+      padding-left: 1.25rem;
+      margin: 0;
+    }
+
+    .activities li {
+      margin-bottom: 0.55rem;
+    }
+
+    .activities a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .activities a:hover {
+      text-decoration: underline;
+    }
+
+    .self-check {
+      margin-top: 1.25rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+
+    .self-check p {
+      margin: 0 0 0.75rem;
+    }
+
+    .reveal-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reveal-btn:hover {
+      background: #14472c;
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      color: #102a43;
+      font-size: 0.95rem;
+    }
+
+    .answer-box.visible {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1rem 1.5rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Croeso i Sylfaen! 🏴󠁧󠁢󠁷󠁬󠁳󠁿</h1>
+    <p>Your 4-Week Welsh Study Plan — 15 minutes a day, 7 days a week. Focused on <strong>Past &amp; Future Verbs</strong>, <strong>Preposition Agreement</strong>, and <strong>Mutations</strong>.</p>
+  </header>
+
+  <div class="container">
+    <!-- Progress Tracker -->
+    <div class="progress-bar-wrap">
+      <div class="progress-top">
+        <span id="progress-label">Overall Progress: 0 of 12 Tasks Complete</span>
+        <button class="reset-btn" id="reset-progress" type="button">Reset Checkboxes</button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Plain-Language Reference -->
+    <section class="cheat-sheet">
+      <h2>Quick Plain-Language Guide</h2>
+      <div class="cheat-grid">
+        <div class="cheat-item">
+          <strong>Past &amp; Future Verbs</strong>
+          Talking about what happened (<em>nes i / es i / roedd</em>) and what will happen (<em>bydda i / wna i</em>) using everyday patterns.
+        </div>
+        <div class="cheat-item">
+          <strong>Preposition Agreement</strong>
+          Blending small words like <em>i</em> ("to"), <em>ar</em> ("on"), and <em>gan</em> ("with") with pronouns (e.g., <em>iddo fe</em>, <em>arna i</em>).
+        </div>
+        <div class="cheat-item">
+          <strong>Soft Mutations</strong>
+          Gentle first-letter shifts (<em>c→g, p→b, t→d, b→f, d→dd, m→f</em>) triggered by words right before them.
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 1 -->
+    <article class="week-card">
+      <div class="week-header">
+        <h2>Week 1: Talking About the Past &amp; Personal Prepositions</h2>
+        <span class="badge">15 mins / day • Days 1–7</span>
+      </div>
+
+      <h3>Weekly Tasks</h3>
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" id="w1-t1" />
+          <label for="w1-t1">
+            <span class="tag tag-verbs">Welsh Verbs</span>
+            Practise everyday <strong>past tense</strong> patterns: using <em>nes i</em> ("I did") + action word (<em>nes i fynd</em> = "I went") and past forms of "to be" (<em>roeddwn i / roedd hi</em> = "I was / she was").
+          </label>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" id="w1-t2" />
+          <label for="w1-t2">
+            <span class="tag tag-prep">Prepositions</span>
+            Learn singular personal forms of <em>i</em> ("to") and <em>ar</em> ("on"): <em>i mi / arna i</em> (me), <em>i ti / arnat ti</em> (you), <em>iddo fe / arno fe</em> (him), <em>iddi hi / arni hi</em> (her).
+          </label>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" id="w1-t3" />
+          <label for="w1-t3">
+            <span class="tag tag-mut">Mutations</span>
+            Spot soft mutation right after <em>nes i / gwnes i</em> (for example, <em>mynd</em> becomes <em>fynd</em>: <em>Nes i fynd</em>) and after <em>i</em> ("to", e.g., <em>i Gaerdydd</em>).
+          </label>
+        </li>
+      </ul>
+
+      <h3>Free Practice Activities</h3>
+      <ol class="activities">
+        <li><a href="https://learnwelsh.cymru" target="_blank" rel="noopener">Dysgu Cymraeg Sylfaen Digital Resources</a> — Open a <em>Sylfaen</em> unit on talking about the weekend or past events and repeat 5 short past-tense sentences aloud.</li>
+        <li><a href="https://www.bbc.co.uk/cymrufyw" target="_blank" rel="noopener">BBC Cymru Fyw (Learner Articles)</a> — Read one short learner story and highlight every past-tense verb and <em>i / ar</em> preposition phrase you spot.</li>
+      </ol>
+
+      <div class="self-check">
+        <p><strong>Week 1 Quick Self-Check:</strong> When you use <em>nes i</em> ("I did") before an action word starting with <em>c</em>, <em>p</em>, or <em>m</em>—like <em>prynu</em> ("to buy")—what happens to the first letter of <em>prynu</em>?</p>
+        <button class="reveal-btn" type="button" onclick="toggleAnswer('ans-1', this)">Show Answer</button>
+        <div class="answer-box" id="ans-1">
+          It takes a <strong>soft mutation</strong>: <em>prynu</em> changes to <em>brynu</em> (<em>Nes i brynu coffi</em> = "I bought a coffee").
+        </div>
+      </div>
+    </article>
+
+    <!-- WEEK 2 -->
+    <article class="week-card">
+      <div class="week-header">
+        <h2>Week 2: Past Irregulars, Plural Prepositions &amp; Past Questions</h2>
+        <span class="badge">15 mins / day • Days 8–14</span>
+      </div>
+
+      <h3>Weekly Tasks</h3>
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" id="w2-t1" />
+          <label for="w2-t1">
+            <span class="tag tag-verbs">Welsh Verbs</span>
+            Practise the 4 essential short <strong>past tense</strong> verbs: <em>es i</em> ("I went"), <em>des i</em> ("I came"), <em>gwnes i</em> ("I did/made"), and <em>ces i</em> ("I had/got"), plus turning them into questions (<em>Est ti...?</em>) and negatives (<em>Es i ddim...</em>).
+          </label>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" id="w2-t2" />
+          <label for="w2-t2">
+            <span class="tag tag-prep">Prepositions</span>
+            Add plural forms for <em>i</em> ("to") and <em>gan</em> ("with / by"): <em>i ni / gynnon ni</em> (us), <em>i chi / gynnoch chi</em> (you), <em>iddyn nhw / gynnyn nhw</em> (them).
+          </label>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" id="w2-t3" />
+          <label for="w2-t3">
+            <span class="tag tag-mut">Mutations</span>
+            Practise soft mutation in <strong>past-tense questions and negatives</strong> (for example, <em>Ces i</em> becomes <em>Gest ti...?</em> in a question and <em>Ges i ddim...</em> in a negative).
+          </label>
+        </li>
+      </ul>
+
+      <h3>Free Practice Activities</h3>
+      <ol class="activities">
+        <li><a href="https://www.saysomethingin.com" target="_blank" rel="noopener">Say Something in Welsh (Free Course Audio)</a> — Do one 15-minute speaking session out loud, pausing to say what you went, did, or got before the speaker gives the answer.</li>
+        <li><a href="https://www.bbc.co.uk/sounds" target="_blank" rel="noopener">BBC Sounds — Pigion y Dysgwyr / Y Podlediad Dysgu Cymraeg</a> — Listen for 10 minutes and jot down three past-tense verbs or plural prepositions (<em>iddyn nhw</em>, <em>i ni</em>) you hear.</li>
+      </ol>
+
+      <div class="self-check">
+        <p><strong>Week 2 Quick Self-Check:</strong> If you want to say "I didn't go" in Welsh using <em>es i</em> ("I went"), how do you make it negative?</p>
+        <button class="reveal-btn" type="button" onclick="toggleAnswer('ans-2', this)">Show Answer</button>
+        <div class="answer-box" id="ans-2">
+          Add <em>ddim</em> right after the pronoun: <strong><em>Es i ddim</em></strong> ("I didn't go"). Because <em>es</em> starts with a vowel, it doesn't mutate, whereas consonants like <em>ces i</em> soften to <em>ges i ddim</em>.
+        </div>
+      </div>
+    </article>
+
+    <!-- WEEK 3 -->
+    <article class="week-card">
+      <div class="week-header">
+        <h2>Week 3: Talking About the Future &amp; Prepositions in Action</h2>
+        <span class="badge">15 mins / day • Days 15–21</span>
+      </div>
+
+      <h3>Weekly Tasks</h3>
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" id="w3-t1" />
+          <label for="w3-t1">
+            <span class="tag tag-verbs">Welsh Verbs</span>
+            Practise <strong>future tense</strong> "will be" patterns using <em>bydda i</em> ("I will be"), <em>byddi di</em> ("you will be"), <em>bydd hi/fe</em> ("she/he will be"), <em>byddwn ni</em> ("we will be"), <em>byddwch chi</em> ("you will be"), <em>byddan nhw</em> ("they will be") + <em>yn</em> + action word (<em>Bydda i'n gweithio</em>).
+          </label>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" id="w3-t2" />
+          <label for="w3-t2">
+            <span class="tag tag-prep">Prepositions</span>
+            Drill <em>am</em> ("about / for") and <em>wrth</em> ("by / next to") with pronouns in future plans (e.g., <em>Bydda i'n siarad wrtho fe</em> = "I'll speak to him", <em>amdani hi</em> = "about her").
+          </label>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" id="w3-t3" />
+          <label for="w3-t3">
+            <span class="tag tag-mut">Mutations</span>
+            Keep action words unmutated after <em>yn</em> in future sentences (<em>Bydda i'n <strong>p</strong>rynu</em>—no mutation!), while mutating <em>bydda</em> itself in questions (<em>Fyddi di...?</em>) and negatives (<em>Fydda i ddim...</em>).
+          </label>
+        </li>
+      </ul>
+
+      <h3>Free Practice Activities</h3>
+      <ol class="activities">
+        <li><a href="https://www.duolingo.com" target="_blank" rel="noopener">Duolingo Welsh</a> — Spend 15 minutes on Future Tense units, speaking every future sentence out loud to build muscle memory for <em>bydda / fyddi / fydda i ddim</em>.</li>
+        <li><a href="https://learnwelsh.cymru" target="_blank" rel="noopener">Dysgu Cymraeg Sylfaen Grammar &amp; Audio Packs</a> — Complete a short future-plans listening dialogue and write 3 sentences about what you will do tomorrow.</li>
+      </ol>
+
+      <div class="self-check">
+        <p><strong>Week 3 Quick Self-Check:</strong> Look at <em>Bydda i'n mynd</em> ("I will be going") vs. <em>Nes i fynd</em> ("I went"). Why does <em>mynd</em> stay unmutated in the future sentence here?</p>
+        <button class="reveal-btn" type="button" onclick="toggleAnswer('ans-3', this)">Show Answer</button>
+        <div class="answer-box" id="ans-3">
+          Because <strong><em>yn</em> before a verb/action word never causes a mutation</strong>! Only <em>yn</em> before an adjective or noun causes a soft mutation.
+        </div>
+      </div>
+    </article>
+
+    <!-- WEEK 4 -->
+    <article class="week-card">
+      <div class="week-header">
+        <h2>Week 4: Short Future Verbs &amp; Combining Past and Future</h2>
+        <span class="badge">15 mins / day • Days 22–28</span>
+      </div>
+
+      <h3>Weekly Tasks</h3>
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" id="w4-t1" />
+          <label for="w4-t1">
+            <span class="tag tag-verbs">Welsh Verbs</span>
+            Practise short <strong>future tense</strong> helper verbs: <em>wna i</em> ("I will do", e.g., <em>Wna i helpu</em> = "I'll help"), <em>a i</em> ("I will go"), and <em>ca i</em> ("I will get / may I have") alongside your past verbs.
+          </label>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" id="w4-t2" />
+          <label for="w4-t2">
+            <span class="tag tag-prep">Prepositions</span>
+            Mix 3+ conjugated prepositions (<em>i</em>, <em>ar</em>, <em>gan</em>, <em>am</em>, or <em>wrth</em>) naturally in a short 5-sentence mini-story comparing yesterday and tomorrow.
+          </label>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" id="w4-t3" />
+          <label for="w4-t3">
+            <span class="tag tag-mut">Mutations</span>
+            Do a focused mutation check on short future verbs: <em>wna i</em> + soft mutation (<em>Wna i <strong>f</strong>ynd</em> = "I will go"), plus questions like <em>Gei di...?</em> ("Will you get...?").
+          </label>
+        </li>
+      </ul>
+
+      <h3>Free Practice Activities</h3>
+      <ol class="activities">
+        <li><a href="https://www.bbc.co.uk/cymrufyw" target="_blank" rel="noopener">BBC Cymru Fyw (Learner Articles)</a> — Pick a weekend preview or event recap article and underline both past-tense and future-tense verb patterns side by side.</li>
+        <li><a href="https://www.s4c.cymru/clic" target="_blank" rel="noopener">S4C Clic (with Welsh/English Subtitles)</a> — Watch a 5–10 minute clip of a magazine or lifestyle show (like <em>Heno</em> or <em>Prynhawn Da</em>) and note 3 past or future phrases you recognize.</li>
+      </ol>
+
+      <div class="self-check">
+        <p><strong>Week 4 Quick Self-Check:</strong> How do you say "I will buy a ticket for her" using <em>wna i</em> ("I will") + <em>prynu</em> ("to buy") + <em>tocyn</em> ("ticket") + <em>iddi hi</em> ("for/to her")?</p>
+        <button class="reveal-btn" type="button" onclick="toggleAnswer('ans-4', this)">Show Answer</button>
+        <div class="answer-box" id="ans-4">
+          <strong><em>Wna i brynu tocyn iddi hi.</em></strong> Notice how <em>wna i</em> softens <em>prynu</em> to <em>brynu</em>, and <em>i + hi</em> blends into <em>iddi hi</em>!
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    Dal ati! (Keep at it!) — 15 minutes a day builds real confidence in Welsh.
+  </footer>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.task-item input[type="checkbox"]');
+    const progressFill = document.getElementById('progress-fill');
+    const progressLabel = document.getElementById('progress-label');
+    const resetBtn = document.getElementById('reset-progress');
+    const STORAGE_KEY = 'sylfaen_welsh_plan_v1';
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const pct = Math.round((checked / total) * 100);
+      progressFill.style.width = pct + '%';
+      progressLabel.textContent = `Overall Progress: ${checked} of ${total} Tasks Complete (${pct}%)`;
+    }
+
+    function saveState() {
+      const state = {};
+      checkboxes.forEach(cb => {
+        state[cb.id] = cb.checked;
+        cb.closest('.task-item').classList.toggle('completed', cb.checked);
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        checkboxes.forEach(cb => {
+          cb.checked = Boolean(saved[cb.id]);
+          cb.closest('.task-item').classList.toggle('completed', cb.checked);
+        });
+      } catch (e) {
+        console.warn('Could not load saved checklist state.', e);
+      }
+      updateProgress();
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', saveState));
+
+    resetBtn.addEventListener('click', () => {
+      checkboxes.forEach(cb => {
+        cb.checked = false;
+        cb.closest('.task-item').classList.remove('completed');
+      });
+      localStorage.removeItem(STORAGE_KEY);
+      updateProgress();
+    });
+
+    function toggleAnswer(id, btn) {
+      const box = document.getElementById(id);
+      const isVisible = box.classList.toggle('visible');
+      btn.textContent = isVisible ? 'Hide Answer' : 'Show Answer';
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
