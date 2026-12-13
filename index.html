@@ -39,7 +39,6 @@
       padding: 0;
     }
 
-    /* Top Tab Navigation Bar */
     .top-nav {
       background: #102a43;
       color: #ffffff;
@@ -69,19 +68,19 @@
     }
 
     .tab-btn {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #f0f4f8;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 0.48rem 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.5rem 1rem;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
     .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .tab-btn.active {
@@ -98,7 +97,7 @@
       display: block;
     }
 
-    /* ================= STUDY PLAN STYLES ================= */
+    /* Study Plan Styles */
     .plan-header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: #ffffff;
@@ -375,7 +374,7 @@
       padding: 1rem 1.5rem 2.5rem;
     }
 
-    /* ================= GAME PAGE STYLES ================= */
+    /* Game Page Styles */
     .game-page-shell {
       background: #291515;
       min-height: calc(100vh - 56px);
@@ -783,16 +782,16 @@
   <nav class="top-nav" aria-label="Page navigation">
     <div class="brand-mark">🏴󠁧󠁢󠁷󠁬󠁳󠁿 Sylfaen Cymraeg Hub</div>
     <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" id="tab-plan" type="button" role="tab" aria-selected="true" onclick="switchTab('plan')">
+      <button class="tab-btn active" id="tab-plan" type="button" role="tab" aria-selected="true" data-target="plan">
         📘 1. Cynllun Astudio (4-Week Plan)
       </button>
-      <button class="tab-btn" id="tab-game" type="button" role="tab" aria-selected="false" onclick="switchTab('game')">
+      <button class="tab-btn" id="tab-game" type="button" role="tab" aria-selected="false" data-target="game">
         🍜 2. Gêm: Ble mae'r Dandanmian?
       </button>
     </div>
   </nav>
 
-  <!-- ==================== TAB 1: STUDY PLAN ==================== -->
+  <!-- TAB 1: STUDY PLAN -->
   <div class="page-view active" id="view-plan" role="tabpanel" aria-labelledby="tab-plan">
     <header class="plan-header">
       <h1>Croeso i Sylfaen! 🏴󠁧󠁢󠁷󠁬󠁳󠁿</h1>
@@ -802,7 +801,7 @@
     <div class="container">
       <div class="progress-bar-wrap">
         <div class="progress-top">
-          <span id="progress-label">Overall Progress: 0 of 12 Tasks Complete</span>
+          <span id="progress-label">Overall Progress: 0 of 12 Tasks Complete (0%)</span>
           <button class="reset-btn" id="reset-progress" type="button">Reset Checkboxes</button>
         </div>
         <div class="progress-track">
@@ -823,47 +822,4 @@
           </div>
           <div class="cheat-item">
             <strong>Soft Mutations</strong>
-            Gentle first-letter shifts (<em>c→g, p→b, t→d, b→f, d→dd, m→f</em>) triggered by words right before them.
-          </div>
-        </div>
-      </section>
-
-      <article class="week-card">
-        <div class="week-header">
-          <h2>Week 1: Talking About the Past &amp; Personal Prepositions</h2>
-          <span class="badge">15 mins / day • Days 1–7</span>
-        </div>
-
-        <h3>Weekly Tasks</h3>
-        <ul class="task-list">
-          <li class="task-item">
-            <input type="checkbox" id="w1-t1" />
-            <label for="w1-t1">
-              <span class="tag tag-verbs">Welsh Verbs</span>
-              Practise everyday <strong>past tense</strong> patterns: using <em>nes i</em> ("I did") + action word (<em>nes i fynd</em> = "I went") and past forms of "to be" (<em>roeddwn i / roedd hi</em> = "I was / she was").
-            </label>
-          </li>
-          <li class="task-item">
-            <input type="checkbox" id="w1-t2" />
-            <label for="w1-t2">
-              <span class="tag tag-prep">Prepositions</span>
-              Learn singular personal forms of <em>i</em> ("to") and <em>ar</em> ("on"): <em>i mi / arna i</em> (me), <em>i ti / arnat ti</em> (you), <em>iddo fe / arno fe</em> (him), <em>iddi hi / arni hi</em> (her).
-            </label>
-          </li>
-          <li class="task-item">
-            <input type="checkbox" id="w1-t3" />
-            <label for="w1-t3">
-              <span class="tag tag-mut">Mutations</span>
-              Spot soft mutation right after <em>nes i / gwnes i</em> (for example, <em>mynd</em> becomes <em>fynd</em>: <em>Nes i fynd</em>) and after <em>i</em> ("to", e.g., <em>i Gaerdydd</em>).
-            </label>
-          </li>
-        </ul>
-
-        <h3>Free Practice Activities</h3>
-        <ol class="activities">
-          <li><a href="https://learnwelsh.cymru" target="_blank" rel="noopener">Dysgu Cymraeg Sylfaen Digital Resources</a> — Open a <em>Sylfaen</em> unit on talking about the weekend or past events and repeat 5 short past-tense sentences aloud.</li>
-          <li><a href="https://www.bbc.co.uk/cymrufyw" target="_blank" rel="noopener">BBC Cymru Fyw (Learner Articles)</a> — Read one short learner story and highlight every past-t-tense verb and <em>i / ar</em> preposition phrase you spot.</li>
-        </ol>
-
-        <div class="self-check">
-          <p><strong>Week 1 Quick Self-Check:</strong>
+            Gentle first-letter shifts
